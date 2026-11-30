@@ -18,8 +18,10 @@ def save_tasks(tasks):
         json.dump(tasks, f, indent=2)
 
 
-def add_task(tasks, title):
-    task = {"title": title, "done": False}
+def add_task(tasks, title, priority="medium"):
+    if priority not in ("low", "medium", "high"):
+        raise ValueError("priority must be low, medium or high")
+    task = {"title": title, "done": False, "priority": priority}
     tasks.append(task)
     return task
 
@@ -30,7 +32,7 @@ def complete_task(tasks, number):
 
 def format_task(number, task):
     mark = "x" if task["done"] else " "
-    return f"{number}. [{mark}] {task['title']}"
+    return f"{number}. [{mark}] {task['title']} ({task.get('priority', 'medium')})"
 
 
 def main():
@@ -38,6 +40,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     add = sub.add_parser("add")
     add.add_argument("title")
+    add.add_argument("--priority", default="medium")
     done = sub.add_parser("done")
     done.add_argument("number", type=int)
     sub.add_parser("list")
@@ -45,7 +48,7 @@ def main():
 
     tasks = load_tasks()
     if args.command == "add":
-        add_task(tasks, args.title)
+        add_task(tasks, args.title, args.priority)
     elif args.command == "done":
         complete_task(tasks, args.number)
     for i, task in enumerate(tasks, 1):
