@@ -11,4 +11,4 @@ python3 todo.py list
 python3 todo.py done 1
 ```
 
-Features: add tasks, list tasks, mark tasks as done.
+Features: add tasks with a priority (low / medium / high), list tasks, mark tasks as done.
